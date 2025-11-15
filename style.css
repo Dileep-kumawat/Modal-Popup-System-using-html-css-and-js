@@ -1,0 +1,192 @@
+:root {
+    --bg: #0f1720;
+    --card: rgba(255, 255, 255, 0.06);
+    --accent: #6EE7B7;
+    --muted: rgba(255, 255, 255, 0.7);
+    --glass: rgba(255, 255, 255, 0.04);
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+    --transition: 360ms cubic-bezier(.2, .9, .2, 1);
+    --max-width: 720px;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background: linear-gradient(180deg, #071023 0%, #0f1720 100%);
+    color: #e6eef6;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* Centering base (keeps your existing layout compatible) */
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Open button */
+#openBtn {
+    /* position: fixed;
+    right: 24px;
+    bottom: 24px; */
+    background: linear-gradient(135deg, var(--accent), #34d399);
+    color: #042027;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 20px rgba(46, 229, 166, 0.12), 0 2px 6px rgba(2, 6, 23, 0.6);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#openBtn:active {
+    transform: translateY(1px)
+}
+
+#openBtn:focus {
+    outline: 3px solid rgba(110, 231, 183, 0.25);
+    outline-offset: 4px
+}
+
+/* Modal overlay (keeps JS's top-driven show/hide behavior) */
+#model {
+    position: fixed;
+    top: -120%;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(2, 6, 23, 0.6);
+    backdrop-filter: blur(6px) saturate(120%);
+    transition: top var(--transition), opacity var(--transition);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* When JS sets top to 0 inline style, the overlay will slide in.
+   Keep both top and opacity transitions so it's smooth. */
+#model[style*="top: 0"] {
+    top: 0;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Modal card */
+#container {
+    width: min(92%, var(--max-width));
+    max-height: 84vh;
+    overflow: auto;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+    border-radius: var(--radius);
+    padding: 28px;
+    color: #e6eef6;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    transform-origin: center top;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* subtle lift when overlay is visible */
+#model[style*="top: 0"] #container {
+    transform: translateY(0);
+}
+
+#container p {
+    color: var(--muted);
+    font-size: 1.02rem;
+    margin-bottom: 20px;
+}
+
+/* Close button (placed inside the modal, but styled) */
+#closeBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background var(--transition), color var(--transition), transform 160ms;
+    float: right;
+}
+
+#closeBtn:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+#closeBtn:focus {
+    outline: 3px solid rgba(0, 0, 0, 0.15);
+    outline-offset: 3px
+}
+
+/* small visual handle for dragging affordance (decorative) */
+#container::before {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+    margin: -10px auto 18px;
+    opacity: 0.9;
+}
+
+/* Responsive adjustments */
+@media (min-width: 900px) {
+    #container {
+        padding: 32px 36px
+    }
+
+    #openBtn {
+        right: 36px;
+        bottom: 36px
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --radius: 10px
+    }
+
+    #container {
+        padding: 18px
+    }
+
+    #openBtn {
+        padding: 10px 14px
+    }
+}
+
+/* Accessibility: reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition: 80ms linear
+    }
+
+    #model,
+    #container {
+        transition: none;
+    }
+}
