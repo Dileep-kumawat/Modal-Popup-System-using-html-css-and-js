@@ -23,7 +23,7 @@ Lightweight, responsive, and fully interactive : click outside, press **Esc**, o
 
 ## 🌐 Live Demo
 
-🔗 Live Site: []()
+🔗 Live Site: [https://dileep-kumawat.github.io/Modal-Popup-System-using-html-css-and-js/](https://dileep-kumawat.github.io/Modal-Popup-System-using-html-css-and-js/)
 
 
 ---
@@ -104,7 +104,7 @@ window.addEventListener("keydown", (e) => {
 1. Clone the project
 
    ```bash
-   git clone 
+   git clone https://github.com/Dileep-kumawat/Modal-Popup-System-using-html-css-and-js.git
    ```
 2. Open `index.html` in your browser
 3. Click **Open Modal** to test
